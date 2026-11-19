@@ -388,45 +388,6 @@
     .servicio-item:hover .servicio-arrow { color: var(--purple); transform: translateX(8px); }
     a.servicio-item { color: inherit; text-decoration: none; cursor: pointer; }
 
-    /* ── RIVO · PRODUCTO PROPIO ── */
-    #rivo { background: #2257FF; color: var(--cream); padding: 6rem 0; }
-    @media (min-width: 1024px) { #rivo { padding: 8rem 0; } }
-    #rivo .section-label { margin-bottom: 3rem; }
-    #rivo .section-label-line { background: rgba(247,244,239,0.55); }
-    #rivo .section-label-text { color: rgba(247,244,239,0.85); }
-    .rivo-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
-    @media (min-width: 1024px) { .rivo-grid { grid-template-columns: 1fr 1fr; gap: 6rem; } }
-    .rivo-panel {
-      background: #0B1020;
-      padding: clamp(1.5rem, 3vw, 3rem);
-      display: flex; flex-direction: column; gap: clamp(1.5rem, 3vw, 2.5rem);
-    }
-    .rivo-logo { height: clamp(44px, 5vw, 68px); width: auto; align-self: flex-start; display: block; }
-    .rivo-chars { display: flex; align-items: flex-end; justify-content: center; gap: clamp(1rem, 3vw, 3rem); }
-    .rivo-chars img { display: block; height: clamp(150px, 19vw, 270px); width: auto; max-width: 48%; object-fit: contain; }
-    .rivo-title {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(2.8rem, 5.4vw, 6.5rem);
-      font-weight: 900; text-transform: uppercase;
-      letter-spacing: -0.02em; line-height: 0.9;
-      color: var(--cream); margin-bottom: 1.75rem;
-    }
-    .rivo-title span { color: #FFB020; }
-    .rivo-desc {
-      font-size: clamp(1rem, 1.2vw, 1.15rem); line-height: 1.75;
-      color: #DCE4FF; max-width: 34rem; margin-bottom: 2.5rem;
-    }
-    .btn-rivo {
-      display: inline-flex; align-items: center; gap: 0.7rem;
-      padding: 0.9rem 1.8rem; background: #FFB020; color: #0B1020;
-      text-decoration: none; font-size: 0.7rem; letter-spacing: 0.2em;
-      text-transform: uppercase; font-weight: 600; transition: background 0.3s;
-    }
-    .btn-rivo span { transition: transform 0.3s; }
-    .btn-rivo:hover { background: var(--cream); }
-    .btn-rivo:hover span { transform: translateX(5px); }
-    .btn-rivo:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
-
     /* ── PORTFOLIO ── */
     #portfolio { background: var(--cream); color: var(--dark); }
     #portfolio .section-label-line { background: rgba(13,13,13,0.3); }
@@ -846,30 +807,6 @@
   </div>
 </section>
 
-<!-- RIVO · PRODUCTO PROPIO -->
-<section id="rivo" aria-label="Rivo, nuestro producto propio">
-  <div class="container">
-    <div class="section-label">
-      <span class="section-label-line"></span>
-      <span class="section-label-text">Producto propio</span>
-    </div>
-    <div class="rivo-grid">
-      <div class="rivo-panel">
-        <img class="rivo-logo" src="assets/rivo/logo-rivo.png" alt="Rivo">
-        <div class="rivo-chars">
-          <img src="assets/rivo/caja-pulgar.png" alt="" loading="lazy">
-          <img src="assets/rivo/vaso-senala.png" alt="" loading="lazy">
-        </div>
-      </div>
-      <div class="rivo-copy">
-        <h2 class="rivo-title">Creamos nuestro propio producto: <span>Rivo</span></h2>
-        <p class="rivo-desc">Menú digital para restaurantes, sin comprobantes falsos, sin chats colapsados y sin comisión de apps.</p>
-        <a href="/rivo/" class="btn-rivo">Conocer Rivo <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- PROYECTOS -->
 <section id="proyectos" aria-label="Proyectos recientes">
   <div class="reel-header">
@@ -1153,12 +1090,6 @@
   gsap.from('.servicio-item', {
     x: -40, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out',
     scrollTrigger: { trigger: '.servicios-list', start: 'top 85%', toggleActions: 'play none none none' }
-  });
-
-  // Rivo strip — panel + copy fade up
-  gsap.from('.rivo-grid > *', {
-    y: 45, opacity: 0, duration: 0.85, stagger: 0.12, ease: 'power2.out',
-    scrollTrigger: { trigger: '.rivo-grid', ...scrollCfg }
   });
 
   // Nosotros process steps from left
