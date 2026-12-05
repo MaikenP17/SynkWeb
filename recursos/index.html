@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recursos — SYNK CREATIVE</title>
+  <meta name="description" content="Recursos gratuitos para la comunidad de SYNK Creative: efectos de sonido, packs de transiciones, imágenes y guías para editar.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#7B3FF2">
+  <link rel="canonical" href="https://www.synkcreat.com/recursos/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SYNK CREATIVE">
+  <meta property="og:title" content="Recursos — SYNK CREATIVE">
+  <meta property="og:description" content="Efectos de sonido, packs de transiciones, imágenes y guías para la comunidad.">
+  <meta property="og:url" content="https://www.synkcreat.com/recursos/">
+  <meta property="og:locale" content="es_CO">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --dark: #0D0D0D; --cream: #F7F4EF; --purple: #7B3FF2; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--dark); color: var(--cream); line-height: 1.6; }
+    ::selection { background: rgba(139, 92, 246, 0.38); color: inherit; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 3rem; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(13,13,13,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(247,244,239,0.06); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; max-width: 1400px; }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; text-decoration: none; letter-spacing: 0.22em; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: rgba(247,244,239,0.55); text-decoration: none; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a[aria-current] { color: var(--cream); }
+
+    /* HERO */
+    .hero { padding: 7rem 0 4rem; }
+    .eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--purple); font-weight: 500; margin-bottom: 1.5rem; }
+    h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(3rem, 9vw, 6rem); line-height: 1; letter-spacing: -0.01em; }
+    h1 em { font-style: italic; color: var(--purple); }
+    .lead { margin-top: 1.75rem; max-width: 52ch; font-size: 1.05rem; font-weight: 300; color: rgba(247,244,239,0.6); }
+
+    /* CATEGORÍAS */
+    .cats { padding-block: 1rem 1.5rem; }
+    .cats h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 1.25rem; }
+    .cats-wrap { position: relative; }
+    .cats-row { list-style: none; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: 0.25rem; }
+    .cats-row::-webkit-scrollbar { display: none; }
+    .cat { flex: none; width: 220px; scroll-snap-align: start; text-decoration: none; display: block; }
+    .cat-img { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; border-radius: 4px; background: var(--g); }
+    .cat-img svg { width: 34%; height: auto; color: rgba(255,255,255,0.9); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .cat-name { display: block; margin-top: 0.7rem; font-size: 0.95rem; font-weight: 500; transition: color 0.25s; }
+    .cat:hover .cat-name { color: var(--purple); }
+    .cat:focus-visible { outline-offset: 6px; }
+    .cats-next, .cats-prev { position: absolute; top: calc(110px - 22px); right: -14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); color: var(--dark); font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; }
+    .cats-prev { right: auto; left: -14px; }
+    .cats-next.show, .cats-prev.show { display: flex; }
+    .cats-next:focus-visible, .cats-prev:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+    /* SECCIONES */
+    .group { padding-block: 2.5rem; }
+    .group h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 0.4rem; }
+    .group .desc { font-size: 0.92rem; color: rgba(247,244,239,0.45); margin-bottom: 1.75rem; }
+
+    /* TARJETAS */
+    .grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .card { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: #141414; border: 1px solid rgba(247,244,239,0.18); border-radius: 10px; overflow: hidden; box-shadow: 6px 6px 0 rgba(123,63,242,0.35); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+    .card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--purple); border-color: rgba(247,244,239,0.4); }
+    .preview { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: linear-gradient(135deg, #1b1b1b, #101010); border-bottom: 1px solid rgba(247,244,239,0.18); overflow: hidden; }
+    .preview svg { width: 34%; max-width: 110px; height: auto; color: var(--purple); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .preview .tag { position: absolute; top: 0.75rem; right: 0.75rem; font-size: 0.58rem; letter-spacing: 0.18em; font-weight: 600; text-transform: uppercase; padding: 0.3rem 0.55rem; background: var(--cream); color: var(--dark); border-radius: 3px; }
+    .preview.prompt svg { color: rgba(247,244,239,0.25); }
+    .info { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1rem 1.15rem 1.1rem; }
+    .info .name { display: block; font-size: 0.98rem; font-weight: 600; line-height: 1.35; }
+    .info .meta { display: block; font-size: 0.78rem; font-weight: 300; color: rgba(247,244,239,0.45); margin-top: 0.2rem; }
+    .info .get { flex: none; font-size: 1.1rem; color: rgba(247,244,239,0.4); transition: color 0.25s, transform 0.25s; }
+    .card:hover .get { color: var(--purple); transform: translateY(2px); }
+
+    /* PIE */
+    footer { margin-top: 5rem; border-top: 1px solid rgba(247,244,239,0.06); padding: 3rem 0; }
+    footer .container { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; font-size: 0.75rem; color: rgba(247,244,239,0.3); }
+    footer a { text-decoration: none; transition: color 0.3s; }
+    footer a:hover { color: var(--cream); }
+
+    @media (max-width: 720px) {
+      .container { padding: 0 1.5rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { padding: 5rem 0 2.5rem; }
+      .grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .cat { width: 160px; }
+      .cats-next, .cats-prev { top: calc(80px - 22px); }
+      .cats-next { right: -6px; }
+      .cats-prev { left: -6px; }
+    }
+    @media (min-width: 721px) and (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav aria-label="Navegación principal">
+  <div class="container">
+    <a href="/" class="nav-logo">SYNK</a>
+    <ul class="nav-links">
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/recursos/" aria-current="page">Recursos</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Para la comunidad</p>
+      <h1>Re<em>cursos</em></h1>
+      <p class="lead">Efectos de sonido, transiciones, imágenes y guías que usamos en nuestros proyectos. Descárgalos y úsalos en los tuyos.</p>
+    </div>
+  </header>
+
+  <section class="container cats" aria-labelledby="cats-title">
+    <h2 id="cats-title">Explora por categoría</h2>
+    <div class="cats-wrap">
+      <ul class="cats-row" id="catsRow">
+        <li>
+          <a class="cat" href="#sonidos">
+            <span class="cat-img" style="--g:linear-gradient(135deg,#ff5b2e,#ff2e7e)">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18v12M13 12v24M20 6v36M27 14v20M34 9v30M41 18v12"/></svg>
+              <img src="/recursos/archivos/categorias/sonidos.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="cat-name">Efectos de sonido</span>
+          </a>
+        </li>
+        <li>
+          <a class="cat" href="#transiciones">
+            <span class="cat-img" style="--g:linear-gradient(135deg,#7B3FF2,#2b6bff)">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="24" height="24" rx="3"/><rect x="19" y="15" width="24" height="24" rx="3"/><path d="M27 22l8 5-8 5z"/></svg>
+              <img src="/recursos/archivos/categorias/transiciones.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="cat-name">Transiciones</span>
+          </a>
+        </li>
+        <li>
+          <a class="cat" href="#imagenes">
+            <span class="cat-img" style="--g:linear-gradient(135deg,#00b894,#0984e3)">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="20" r="3.5"/><path d="M6 33l10-9 8 7 7-6 11 9"/></svg>
+              <img src="/recursos/archivos/categorias/imagenes.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="cat-name">Imágenes</span>
+          </a>
+        </li>
+        <li>
+          <a class="cat" href="#guias">
+            <span class="cat-img" style="--g:linear-gradient(135deg,#f7b733,#fc4a1a)">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h20l8 8v24a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M30 8v8h8M20 18v4M20 26v4M20 34v4"/></svg>
+              <img src="/recursos/archivos/categorias/claude.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="cat-name">Editar con Claude</span>
+          </a>
+        </li>
+        <li>
+          <a class="cat" href="#prompts">
+            <span class="cat-img" style="--g:linear-gradient(135deg,#b44cff,#ff6fb5)">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 24h16M16 30h16M16 36h10"/></svg>
+              <img src="/recursos/archivos/categorias/prompts.jpg" alt="" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="cat-name">Prompts</span>
+          </a>
+        </li>
+      </ul>
+      <button class="cats-prev" id="catsPrev" type="button" aria-label="Ver categorías anteriores">‹</button>
+      <button class="cats-next" id="catsNext" type="button" aria-label="Ver más categorías">›</button>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!--
+      PARA AGREGAR UN ARCHIVO NUEVO:
+      1) Copia el archivo dentro de recursos/archivos/<carpeta>/
+      2) Copia un bloque <li>...</li> de abajo, pégalo en la sección que corresponda
+         y cambia el nombre, la descripción y el href.
+      3) En los prompts, pon la imagen en recursos/archivos/prompts/ y cambia el src de <img>.
+         Si la imagen no existe, la tarjeta muestra el icono.
+    -->
+
+    <section class="group" id="sonidos">
+      <h2>Efectos de sonido</h2>
+      <p class="desc">Whooshes, impactos y sonidos para tus ediciones.</p>
+      <ul class="grid">
+        <li>
+          <a class="card" href="/recursos/archivos/sonidos/whooshes.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18v12M13 12v24M20 6v36M27 14v20M34 9v30M41 18v12"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Pack de Whooshes</span><span class="meta">ZIP · WAV</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/recursos/archivos/sonidos/impactos.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18v12M13 12v24M20 6v36M27 14v20M34 9v30M41 18v12"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Pack de Impactos</span><span class="meta">ZIP · WAV</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="transiciones">
+      <h2>Packs de transiciones</h2>
+      <p class="desc">Transiciones listas para arrastrar a tu timeline.</p>
+      <ul class="grid">
+        <li>
+          <a class="card" href="/recursos/archivos/transiciones/transiciones-glitch.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="24" height="24" rx="3"/><rect x="19" y="15" width="24" height="24" rx="3"/><path d="M27 22l8 5-8 5z"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Transiciones Glitch</span><span class="meta">ZIP · Video</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/recursos/archivos/transiciones/transiciones-suaves.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="24" height="24" rx="3"/><rect x="19" y="15" width="24" height="24" rx="3"/><path d="M27 22l8 5-8 5z"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Transiciones Suaves</span><span class="meta">ZIP · Video</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="imagenes">
+      <h2>Packs de imágenes</h2>
+      <p class="desc">Imágenes y fondos para tus diseños y reels.</p>
+      <ul class="grid">
+        <li>
+          <a class="card" href="/recursos/archivos/imagenes/fondos.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="20" r="3.5"/><path d="M6 33l10-9 8 7 7-6 11 9"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Pack de Fondos</span><span class="meta">ZIP · PNG</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/recursos/archivos/imagenes/texturas.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="3"/><circle cx="17" cy="20" r="3.5"/><path d="M6 33l10-9 8 7 7-6 11 9"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Pack de Texturas</span><span class="meta">ZIP · PNG</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="guias">
+      <h2>Editar con Claude</h2>
+      <p class="desc">La skill y el material para editar tus reels con Claude.</p>
+      <ul class="grid">
+        <li>
+          <a class="card" href="/recursos/archivos/guias/editar-con-claude.zip" download>
+            <div class="preview">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h20l8 8v24a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/><path d="M30 8v8h8M20 18v4M20 26v4M20 34v4"/></svg>
+            <span class="tag">ZIP</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Editar con Claude</span><span class="meta">ZIP · Skill para editar reels</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section class="group" id="prompts">
+      <h2>Prompts</h2>
+      <p class="desc">Textos de prompts en PDF. La imagen de cada tarjeta es el resultado del prompt.</p>
+      <ul class="grid">
+        <li>
+          <a class="card" href="/recursos/archivos/guias/prompt-01.pdf" download>
+            <div class="preview prompt">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 24h16M16 30h16M16 36h10"/></svg>
+            <img src="/recursos/archivos/prompts/prompt-01.jpg" alt="Prompt 01" loading="lazy" onerror="this.remove()">
+            <span class="tag">PDF</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Prompt 01</span><span class="meta">PDF · Título del prompt</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/recursos/archivos/guias/prompt-02.pdf" download>
+            <div class="preview prompt">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 24h16M16 30h16M16 36h10"/></svg>
+            <img src="/recursos/archivos/prompts/prompt-02.jpg" alt="Prompt 02" loading="lazy" onerror="this.remove()">
+            <span class="tag">PDF</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Prompt 02</span><span class="meta">PDF · Título del prompt</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="/recursos/archivos/guias/prompt-03.pdf" download>
+            <div class="preview prompt">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8M16 24h16M16 30h16M16 36h10"/></svg>
+            <img src="/recursos/archivos/prompts/prompt-03.jpg" alt="Prompt 03" loading="lazy" onerror="this.remove()">
+            <span class="tag">PDF</span>
+            </div>
+            <div class="info">
+              <span><span class="name">Prompt 03</span><span class="meta">PDF · Título del prompt</span></span>
+              <span class="get" aria-hidden="true">↓</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 SYNK. Todos los derechos reservados.</span>
+    <a href="/">← Volver al inicio</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var row = document.getElementById('catsRow'), next = document.getElementById('catsNext'), prev = document.getElementById('catsPrev');
+    function update() {
+      var more = row.scrollWidth - row.clientWidth - row.scrollLeft > 4;
+      next.classList.toggle('show', more);
+      prev.classList.toggle('show', row.scrollLeft > 4);
+    }
+    next.addEventListener('click', function () { row.scrollBy({ left: row.clientWidth * 0.8, behavior: 'smooth' }); });
+    prev.addEventListener('click', function () { row.scrollBy({ left: -row.clientWidth * 0.8, behavior: 'smooth' }); });
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>
