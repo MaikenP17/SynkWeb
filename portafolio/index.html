@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — Carlos · SYNK CREATIVE</title>
+<meta name="description" content="Portafolio de Carlos, fundador de SYNK Creative: branding, diseño web, producción audiovisual y contenido con inteligencia artificial.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7B3FF2">
+<link rel="canonical" href="https://www.synkcreat.com/portafolio/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SYNK CREATIVE">
+<meta property="og:title" content="Portafolio — Carlos · SYNK CREATIVE">
+<meta property="og:description" content="Branding, diseño web, producción audiovisual y contenido con IA.">
+<meta property="og:url" content="https://www.synkcreat.com/portafolio/">
+<meta property="og:locale" content="es_CO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Cormorant+Garamond:ital,wght@1,400;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/portafolio/yo.webp">
+<style>
+  :root { --tinta: #0D0D0D; --papel: #F1EFEA; --cream: #F7F4EF; --morado: #7B3FF2; --lila: #B36BFF; --ancha: "Archivo", "Arial Black", sans-serif; --serif: "Cormorant Garamond", Georgia, serif; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--tinta); line-height: 1.6; overflow-x: hidden; background: var(--papel) url("/portafolio/papel.webp"); background-size: 900px 900px; }
+  /* cuadrícula de cuaderno */
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: linear-gradient(rgba(13,13,13,.085) 1px, transparent 1px), linear-gradient(90deg, rgba(13,13,13,.085) 1px, transparent 1px);
+    background-size: 34px 34px; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--morado); color: #fff; }
+  :focus-visible { outline: 3px solid var(--morado); outline-offset: 3px; }
+  .ancho { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+  .gorda { font-family: var(--ancha); font-weight: 900; font-stretch: 125%; text-transform: uppercase; line-height: .95; letter-spacing: -.01em; }
+  .mini { font-family: var(--ancha); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: .72rem; letter-spacing: .03em; }
+  .nota { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--morado); }
+
+  /* ---------- menú ---------- */
+  nav { position: relative; z-index: 5; }
+  nav .ancho { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.4rem; padding-bottom: 1.4rem; }
+  .logo { font-family: "Cormorant Garamond", serif; font-style: normal; font-size: 1.7rem; letter-spacing: .22em; text-decoration: none; }
+  nav ul { display: flex; gap: 1.8rem; list-style: none; flex-wrap: wrap; justify-content: flex-end; }
+  nav ul a { text-decoration: none; font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .6; transition: opacity .2s; }
+  nav ul a:hover, nav ul a[aria-current] { opacity: 1; }
+  nav ul a[aria-current] { border-bottom: 2px solid var(--morado); padding-bottom: .2rem; }
+
+  /* ---------- portada ---------- */
+  .hero { padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(2rem, 5vw, 4rem); text-align: center; }
+  .hero .fila { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: .6rem; font-size: clamp(.62rem, 1.5vw, 1.05rem); }
+  .titulo { display: flex; align-items: center; justify-content: center; font-size: clamp(2.4rem, 10.2vw, 8.6rem); white-space: nowrap; }
+  .titulo .l { display: inline-block; animation: sube .7s cubic-bezier(.2,.9,.2,1.2) both; animation-delay: calc(var(--i) * 55ms); }
+  @keyframes sube { from { transform: translateY(.7em) rotate(8deg); opacity: 0; } }
+  .o { position: relative; display: inline-block; width: .98em; height: .98em; margin: 0 .02em; border-radius: 50%; background: var(--morado); border: .055em solid var(--tinta); overflow: visible; flex: none; }
+  .o .cara { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+  .o img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.25) brightness(1.08); transition: filter .3s, transform .4s; }
+  .o:hover img { filter: none; transform: scale(1.1); }
+  .hero .fila .mini { font-size: inherit; }
+  .flecha { position: relative; height: 5.2rem; }
+  .flecha svg { position: absolute; left: 50%; top: .4rem; transform: translateX(calc(-50% + var(--dx, 0px))); overflow: visible; }
+  .flecha span { position: absolute; top: 3rem; left: calc(50% + var(--dx, 0px) + 22px); font-size: 1.5rem; transform: rotate(-4deg); white-space: nowrap; }
+  .estrellas { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+  .estrellas svg, .banda .estrella { width: 2rem; height: 2rem; fill: currentColor; animation: gira 9s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  /* ---------- hola ---------- */
+  .hola { display: grid; grid-template-columns: 240px 1fr 250px; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-top: 2rem; padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .marco { position: relative; border: 2px solid var(--morado); padding: 10px; cursor: grab; touch-action: none; background: rgba(255,255,255,.45); user-select: none; }
+  .marco:active { cursor: grabbing; }
+  .marco img { width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; pointer-events: none; }
+  .marco i { position: absolute; width: 11px; height: 11px; background: #fff; border: 2px solid var(--morado); }
+  .marco i:nth-of-type(1) { left: -6px; top: -6px; } .marco i:nth-of-type(2) { left: calc(50% - 5px); top: -6px; } .marco i:nth-of-type(3) { right: -6px; top: -6px; }
+  .marco i:nth-of-type(4) { left: -6px; top: calc(50% - 5px); } .marco i:nth-of-type(5) { right: -6px; top: calc(50% - 5px); }
+  .marco i:nth-of-type(6) { left: -6px; bottom: -6px; } .marco i:nth-of-type(7) { left: calc(50% - 5px); bottom: -6px; } .marco i:nth-of-type(8) { right: -6px; bottom: -6px; }
+  .marco-nota { display: block; text-align: center; margin-top: .7rem; font-size: 1.15rem; }
+  h2.grande { font-size: clamp(3rem, 7vw, 5.4rem); margin-bottom: 1rem; }
+  h3.sec { font-size: 1.35rem; margin: 2.2rem 0 .9rem; }
+  .hola p { font-size: .96rem; margin-bottom: .9rem; max-width: 52ch; }
+  .hola .firma { font-weight: 700; }
+  .servicios { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .servicios li { border: 2px solid var(--tinta); border-radius: 999px; padding: .3rem .95rem; font-size: .82rem; font-weight: 600; background: var(--cream); transition: background .2s, color .2s, transform .2s; }
+  .servicios li:hover { background: var(--morado); color: #fff; transform: rotate(-3deg) scale(1.05); }
+  .apps { list-style: none; display: grid; grid-template-columns: repeat(3, 58px); gap: .8rem; }
+  .apps li { width: 58px; height: 58px; border-radius: 13px; display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; background: var(--f); color: var(--c); box-shadow: 4px 4px 0 var(--tinta); transition: transform .2s; }
+  .apps li:hover { transform: translate(-2px, -4px) rotate(-6deg); }
+  .apps svg { width: 38px; height: 38px; }
+  .hoy { list-style: none; display: grid; gap: 1.1rem; }
+  .hoy li { font-size: .82rem; line-height: 1.45; }
+  .hoy b { display: block; font-size: .92rem; }
+
+  /* ---------- banda rasgada con retrato ---------- */
+  .banda { position: relative; z-index: 2; height: clamp(360px, 52vw, 620px); margin: 0 0 clamp(2rem, 5vw, 3rem); overflow-x: clip; }
+  .papel-negro { position: absolute; inset: 22% -2% 0; background: #0D0D0D; }
+  .rasgado { position: absolute; left: -2%; right: -2%; height: 40px; width: 104%; fill: #0D0D0D; display: block; }
+  .rasgado.arriba { top: calc(22% - 38px); height: 40px; }
+  .rasgado.abajo { bottom: -24px; height: 52px; fill: var(--cream); z-index: 4; filter: drop-shadow(0 -5px 5px rgba(0,0,0,.35)); }
+  .cinta-nombre { position: absolute; left: 0; right: 0; top: 52%; z-index: 1; overflow: hidden; white-space: nowrap; color: var(--cream); font-size: clamp(3.4rem, 10vw, 8.4rem); }
+  .cinta-nombre div { display: inline-flex; align-items: center; gap: .35em; will-change: transform; padding-left: .2em; }
+  .cinta-nombre .estrella { width: .55em; height: .55em; color: var(--lila); }
+  .retrato { position: absolute; left: 50%; bottom: 6px; height: 100%; aspect-ratio: 962 / 1093; transform: translateX(-50%); z-index: 3; }
+  .retrato img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+  .retrato .borde { transition: transform .35s cubic-bezier(.2,1.4,.4,1), filter .3s; transform-origin: 50% 100%; }
+  .retrato:hover .borde { transform: scale(1.045) rotate(-1.2deg); filter: hue-rotate(40deg) saturate(1.3); }
+
+  /* ---------- el trabajo ---------- */
+  .trabajo { padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: clamp(4rem, 9vw, 7rem); text-align: center; }
+  .trabajo h2 { font-size: clamp(2rem, 5.4vw, 4.2rem); }
+  .trabajo .sub { margin-top: .5rem; font-size: 1.5rem; }
+  .fotos { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 3rem; padding: 0 1rem; }
+  .pola { position: relative; width: clamp(160px, 18vw, 224px); background: #fff; padding: 11px 11px 46px; margin: 0 -9px 1.5rem; box-shadow: 0 18px 35px -14px rgba(0,0,0,.5); transform: rotate(var(--r)) translateY(var(--y)); transition: transform .35s cubic-bezier(.2,1.3,.4,1); cursor: grab; touch-action: pan-y; user-select: none; text-decoration: none; }
+  .pola:hover, .pola:focus-visible { transform: rotate(0) translateY(-14px) scale(1.07); z-index: 3; }
+  .pola img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; pointer-events: none; }
+  .pola span { position: absolute; left: 0; right: 0; bottom: 12px; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.15rem; line-height: 1.1; }
+  .pola::before { content: ""; position: absolute; top: -13px; left: 50%; width: 84px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(179,107,255,.55); }
+
+  /* ---------- casos de éxito ---------- */
+  .exitos { position: relative; z-index: 1; margin: 38px 0 clamp(5rem, 10vw, 8rem); padding: clamp(2.5rem, 6vw, 4.5rem) 0; background: var(--morado); color: var(--cream); }
+  .exitos::before, .exitos::after { content: ""; position: absolute; left: 0; right: 0; height: 22px; background: var(--morado);
+    clip-path: polygon(0 100%, 0 45%, 4% 70%, 9% 20%, 14% 60%, 19% 35%, 25% 75%, 31% 15%, 36% 55%, 43% 30%, 49% 70%, 55% 25%, 61% 65%, 67% 10%, 73% 55%, 79% 35%, 85% 72%, 91% 20%, 96% 60%, 100% 30%, 100% 100%); }
+  .exitos::before { top: -21px; } .exitos::after { bottom: -21px; transform: scaleY(-1); }
+  .exitos .cabeza-sec { text-align: center; margin-bottom: 2.8rem; }
+  .exitos h2 { font-size: clamp(2rem, 5.4vw, 4.2rem); }
+  .exitos .sub { font-family: var(--serif); font-style: italic; font-size: 1.5rem; margin-top: .4rem; }
+  .total { display: inline-block; margin-top: 1.4rem; background: var(--cream); color: var(--tinta); padding: .7rem 1.4rem; box-shadow: 7px 7px 0 var(--tinta); transform: rotate(-2deg); }
+  .total strong { display: block; font-size: clamp(1.6rem, 4.5vw, 3.2rem); font-variant-numeric: tabular-nums; }
+  .caso { display: grid; grid-template-columns: 250px 1fr; gap: 2rem; align-items: center; padding: 2.2rem 0; border-top: 2px dashed rgba(247,244,239,.35); }
+  .caso h3 { font-size: 1.35rem; line-height: 1.15; }
+  .caso p { font-size: .88rem; margin-top: .7rem; opacity: .85; }
+  .caso .suma small { display: block; font-size: 1.1rem; }
+  .caso .suma { display: block; font-size: 2.1rem; margin-top: .9rem; color: var(--tinta); }
+  .virales { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 168px)); justify-content: end; gap: 1.1rem; }
+  .virales li { background: #fff; color: var(--tinta); padding: 7px 7px 10px; text-align: center; box-shadow: 0 16px 28px -14px rgba(0,0,0,.65); transform: rotate(var(--r)); transition: transform .3s cubic-bezier(.2,1.3,.4,1); }
+  .virales li:hover { transform: rotate(0) translateY(-10px) scale(1.06); }
+  .virales img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .virales b { display: block; margin-top: .55rem; font-size: 1rem; color: var(--morado); }
+  .virales small { display: block; font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
+
+  /* ---------- proceso ---------- */
+  .proceso { padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .proceso h2 { font-size: clamp(1.8rem, 4.5vw, 3.4rem); text-align: center; margin-bottom: 2.5rem; }
+  .pasos { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; counter-reset: p; }
+  .pasos li { counter-increment: p; background: var(--cream); border: 2px solid var(--tinta); box-shadow: 7px 7px 0 var(--tinta); padding: 1.3rem; font-size: .86rem; transition: transform .2s, box-shadow .2s; }
+  .pasos li:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--morado); }
+  .pasos li::before { content: "0" counter(p); display: block; font-family: var(--ancha); font-weight: 900; font-stretch: 125%; font-size: 2rem; color: var(--morado); }
+  .pasos b { display: block; font-size: .85rem; margin: .3rem 0 .5rem; }
+
+  /* ---------- detrás de cámaras ---------- */
+  .camaras { position: relative; z-index: 1; padding-bottom: clamp(4rem, 9vw, 7rem); text-align: center; }
+  .camaras h2 { font-size: clamp(1.8rem, 4.5vw, 3.4rem); }
+  .camaras .sub { margin: .5rem 0 2.2rem; font-size: 1.5rem; }
+  .rec { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: .8rem; }
+  .rec::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: #E5262B; animation: parpadea 1.2s steps(2, start) infinite; }
+  @keyframes parpadea { to { visibility: hidden; } }
+  /* tira de película */
+  .tira { position: relative; background: #0D0D0D; padding: 46px 0; }
+  .tira::before, .tira::after { content: ""; position: absolute; left: 0; right: 0; height: 16px;
+    background: repeating-linear-gradient(90deg, var(--papel) 0 20px, transparent 20px 38px); }
+  .tira::before { top: 15px; } .tira::after { bottom: 15px; }
+  .tomas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .toma { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #222; cursor: pointer; transition: transform .3s cubic-bezier(.2,1.3,.4,1), box-shadow .3s; }
+  .toma:hover { transform: translateY(-8px) scale(1.025); box-shadow: 0 0 0 3px var(--morado), 0 20px 34px -12px rgba(123,63,242,.7); z-index: 2; }
+  .toma video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .toma .num { position: absolute; top: .6rem; left: .6rem; background: var(--morado); color: #fff; padding: .25rem .55rem; border-radius: 3px; font-size: .6rem; }
+  .toma .play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(13,13,13,.65); border: 2px solid #fff; display: grid; place-items: center; transition: opacity .25s; }
+  .toma .play::after { content: ""; margin-left: 4px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+  .toma.on .play { opacity: 0; }
+
+  /* ---------- ejemplos de videos ---------- */
+  .muestras { position: relative; z-index: 1; padding-bottom: clamp(4rem, 9vw, 7rem); text-align: center; }
+  .muestras h2 { font-size: clamp(1.8rem, 4.5vw, 3.4rem); }
+  .muestras .sub { margin-top: .5rem; font-size: 1.5rem; }
+  .muestras h3 { display: inline-block; margin: 3rem 0 1.8rem; font-size: 1rem; background: var(--tinta); color: var(--cream); padding: .7rem 1.3rem; transform: rotate(-1.5deg); }
+  .muestras h3.marca { background: var(--morado); color: #fff; }
+  .carrete { display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: center; align-items: start; gap: 2rem; }
+  .celu { margin: 0; }
+  .celu .pantalla { position: relative; background: var(--tinta); padding: 8px; border-radius: 22px; box-shadow: 9px 9px 0 var(--morado); }
+  .celu video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 15px; background: #222; }
+  .celu button { position: absolute; inset: 8px; border: 0; border-radius: 15px; background: transparent; cursor: pointer; }
+  .celu button[hidden] { display: none; }
+  .celu button .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--morado); border: 3px solid #fff; display: grid; place-items: center; transition: transform .25s cubic-bezier(.2,1.4,.4,1); }
+  .celu button .play::after { content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+  .celu button:hover .play { transform: translate(-50%, -50%) scale(1.14); }
+  .celu figcaption { margin-top: 1.1rem; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.3rem; line-height: 1.2; }
+  .celu figcaption small { display: block; margin-top: .2rem; font-family: "Inter", sans-serif; font-style: normal; font-size: .7rem; letter-spacing: .16em; opacity: .5; }
+
+  /* ---------- branding ---------- */
+  .branding { position: relative; z-index: 1; padding-bottom: clamp(4rem, 9vw, 7rem); }
+  .branding h2 { font-size: clamp(1.8rem, 4.5vw, 3.4rem); text-align: center; }
+  .branding .sub { margin-top: .5rem; font-size: 1.5rem; text-align: center; }
+  .mundo { margin-top: 3rem; padding: clamp(1.4rem, 3.5vw, 2.8rem); border-radius: 26px; }
+  .mundo.skookie { background: #FEF0D3; color: #482E29; box-shadow: 12px 12px 0 #7EC2E9; }
+  .mundo.hype { background: #141414; color: #F4F2F0; box-shadow: 12px 12px 0 #D1A62C; }
+  .mundo.pizza { background: #1F7A3A; color: #FBF1DE; box-shadow: 12px 12px 0 #123B21; }
+  .mundo header { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; margin-bottom: 1.8rem; }
+  .mundo .logo { display: block; width: 100%; height: auto; max-height: 150px; object-fit: contain; }
+  .mundo h3 { font-size: 1.25rem; line-height: 1.15; }
+  .mundo p { margin-top: .6rem; font-size: .92rem; max-width: 46ch; }
+  .colores { display: flex; flex-wrap: wrap; gap: .9rem; list-style: none; margin: 1.1rem 0 0; padding: 0; }
+  .colores li { display: flex; align-items: center; gap: .4rem; font-size: .66rem; letter-spacing: .08em; }
+  .colores li::before { content: ""; width: 24px; height: 24px; border-radius: 50%; background: var(--c); border: 2px solid currentColor; }
+  .muro { --n: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .muro li { width: calc((100% - (var(--n) - 1) * 12px) / var(--n)); }
+  .pieza { display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: rgba(127,127,127,.18); cursor: zoom-in; transition: transform .3s cubic-bezier(.2,1.3,.4,1), box-shadow .3s; }
+  .pieza img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pieza:hover { transform: translateY(-6px) rotate(-1.2deg) scale(1.03); box-shadow: 0 18px 30px -14px rgba(0,0,0,.55); }
+  .skookie .pieza { box-shadow: inset 0 0 0 1px rgba(72,46,41,.15); }
+  .visor { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(13,13,13,.94); }
+  .visor[open] { display: grid; place-items: center; }
+  .visor::backdrop { background: transparent; }
+  .visor img { max-width: min(92vw, 1050px); max-height: 90vh; max-height: 90dvh; width: auto; height: auto; border-radius: 10px; touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+  .visor button { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff; background: var(--morado); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .visor .cerrar { top: 1rem; right: 1rem; }
+  .visor .ant { left: 1rem; top: 50%; transform: translateY(-50%); }
+  .visor .sig { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+  /* ---------- cierre ---------- */
+  .cierre { position: relative; z-index: 1; background: #0D0D0D; color: var(--cream); text-align: center; padding: clamp(4rem, 10vw, 8rem) 0 2.5rem; }
+  .cierre h2 { font-size: clamp(2.2rem, 6.2vw, 5.4rem); }
+  .cierre h2 em { display: block; font-family: var(--serif); font-weight: 400; font-stretch: normal; text-transform: none; color: var(--lila); font-size: .8em; }
+  .botones { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin: 2.5rem 0 4rem; }
+  .btn { text-decoration: none; font-family: var(--ancha); font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: .75rem; padding: 1.1rem 1.8rem; border: 2px solid var(--cream); transition: background .2s, color .2s, transform .2s; }
+  .btn:hover { transform: translateY(-3px); background: var(--cream); color: var(--tinta); }
+  .btn.sol { background: var(--morado); border-color: var(--morado); }
+  .cierre small { color: rgba(247,244,239,.4); font-size: .75rem; }
+
+  /* aparición al hacer scroll */
+  .js .aparece { opacity: 0; transform: translateY(34px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1.1); }
+  .js .aparece.ya { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .muro { --n: 3; }
+    .mundo header { grid-template-columns: 1fr; text-align: center; }
+    .mundo header .logo { max-width: 300px; margin: 0 auto; }
+    .mundo p { margin-left: auto; margin-right: auto; }
+    .colores { justify-content: center; }
+    .hola { grid-template-columns: 200px 1fr; }
+    .hola aside { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .hola aside h3.sec:first-child { margin-top: 0; }
+    .pasos { grid-template-columns: 1fr 1fr; }
+    .tomas { grid-template-columns: 1fr 1fr; }
+    .caso { grid-template-columns: 1fr; gap: 1.4rem; text-align: center; }
+    .virales { justify-content: center; }
+  }
+  @media (max-width: 640px) {
+    .muro { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .8rem; }
+    .muro li { flex: 0 0 72%; width: auto; scroll-snap-align: center; }
+    .visor .ant, .visor .sig { top: auto; bottom: 1rem; transform: none; }
+    nav .ancho { flex-direction: column; gap: .8rem; }
+    nav ul { gap: .2rem .6rem; justify-content: center; }
+    nav ul a { display: inline-block; padding: .7rem .5rem; }
+    .virales small, .mini { font-size: .72rem; }
+    .colores li { font-size: .72rem; }
+    .hola { grid-template-columns: 1fr; }
+    .virales { grid-template-columns: repeat(2, minmax(0, 160px)); }
+    .carrete { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; justify-content: flex-start; gap: 1.2rem; padding: 0 14% 1rem; margin: 0 -1.25rem; }
+    .celu { flex: 0 0 100%; scroll-snap-align: center; }
+    .marco { width: min(240px, 80%); margin: 0 auto; }
+    .hola aside, .pasos { grid-template-columns: 1fr; }
+    .flecha span { font-size: 1.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .titulo .l, .estrellas svg, .banda .estrella, .rec::before { animation: none; }
+    .js .aparece { opacity: 1; transform: none; transition: none; }
+    .pola, .retrato .borde, .toma, .virales li, .celu button .play, .pieza { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="e1" viewBox="0 0 24 24"><path d="M12 0l2.2 6.7L20.5 3.5l-3.2 6.3L24 12l-6.7 2.2 3.2 6.3-6.3-3.2L12 24l-2.2-6.7-6.3 3.2 3.2-6.3L0 12l6.7-2.2L3.5 3.5l6.3 3.2z"/></symbol>
+  <symbol id="e2" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z"/></symbol>
+  <symbol id="e3" viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 1 4.4 7.3A5 5 0 1 1 15 16.6L17 23H7l2-6.4A5 5 0 1 1 7.6 8.3 5 5 0 0 1 12 1z"/></symbol>
+</svg>
+
+<nav aria-label="Navegación principal">
+  <div class="ancho">
+    <a class="logo" href="/">SYNK</a>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/portafolio/" aria-current="page">Portafolio</a></li>
+      <li><a href="/#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- PORTADA -->
+  <header class="hero">
+    <div class="ancho">
+      <div class="fila"><span class="mini">Director creativo / SYNK</span><span class="mini">2026</span></div>
+      <h1 class="titulo gorda" id="titulo" aria-label="Portafolio">
+        <span class="l" style="--i:0" aria-hidden="true">P</span><span class="l" style="--i:1" aria-hidden="true">O</span><span class="l" style="--i:2" aria-hidden="true">R</span><span class="l" style="--i:3" aria-hidden="true">T</span><span class="l" style="--i:4" aria-hidden="true">A</span><span class="l" style="--i:5" aria-hidden="true">F</span><span class="l o" style="--i:6" aria-hidden="true" id="o"><span class="cara"><img src="/portafolio/cabeza.webp" alt=""></span></span><span class="l" style="--i:7" aria-hidden="true">L</span><span class="l" style="--i:8" aria-hidden="true">I</span><span class="l" style="--i:9" aria-hidden="true">O</span>
+      </h1>
+      <div class="flecha" id="flecha" aria-hidden="true">
+        <svg width="34" height="62" viewBox="0 0 34 62" fill="none" stroke="#0D0D0D" stroke-width="2" stroke-linecap="round"><path d="M30 58C8 55 4 34 14 4"/><path d="M6 12l8-9 6 11"/></svg>
+        <span class="nota">este soy yo</span>
+      </div>
+      <div class="estrellas" aria-hidden="true"><svg><use href="#e1"/></svg><svg><use href="#e2"/></svg><svg><use href="#e3"/></svg></div>
+    </div>
+  </header>
+
+  <!-- HOLA -->
+  <section class="ancho hola" aria-label="Sobre mí">
+    <div class="aparece">
+      <div class="marco" id="marco">
+        <img src="/portafolio/foto.webp" alt="Carlos sentado de traje entre sillas de madera">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <span class="nota marco-nota">arrástrame ↑</span>
+    </div>
+
+    <div class="aparece">
+      <h2 class="grande gorda">Hola</h2>
+      <p class="firma">Soy Carlos, fundador de SYNK Creative.</p>
+      <p>Crear nunca ha sido un pasatiempo para mí: es mi forma de pensar las cosas.</p>
+      <p>Me atraen las ideas que hacen que alguien se detenga un segundo y vuelva a mirar. Por eso me muevo entre el branding, el diseño web, la producción audiovisual y la inteligencia artificial.</p>
+      <p>Trabajo desde Cúcuta, Colombia, con marcas que quieren verse como lo que de verdad son.</p>
+      <h3 class="sec gorda">Lo que hago</h3>
+      <ul class="servicios">
+        <li>Branding</li><li>Web</li><li>Redes sociales</li><li>Diseño</li><li>Producción</li><li>Contenido con IA</li>
+      </ul>
+    </div>
+
+    <aside class="aparece">
+      <div>
+        <h3 class="sec gorda" style="margin-top:0">Herramientas</h3>
+        <ul class="apps">
+          <li style="--f:#001e36;--c:#31a8ff" title="Photoshop">Ps</li>
+          <li style="--f:#330000;--c:#ff9a00" title="Illustrator">Ai</li>
+          <li style="--f:#00005b;--c:#9999ff" title="After Effects">Ae</li>
+          <li style="--f:#00005b;--c:#9999ff" title="Premiere Pro">Pr</li>
+          <li style="--f:#232323;--c:#ff8a1e" title="Blender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-label="Blender"><circle cx="14" cy="14" r="6.5"/><circle cx="14" cy="14" r="1.8" fill="#4aa3ff" stroke="none"/><path d="M2 17l9-7H4M9 4l7 5"/></svg></li>
+          <li style="--f:#D97757;--c:#fff" title="Claude"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-label="Claude"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec gorda">Ahora</h3>
+        <ul class="hoy">
+          <li><b>SYNK Creative</b>Fundador y director creativo</li>
+          <li><b>Rivo</b>Menú digital para restaurantes</li>
+          <li><b>SYNK House</b>Cursos de IA, edición y diseño</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- BANDA -->
+  <section class="banda" id="banda" aria-label="Carlos, SYNK Creative">
+    <svg class="rasgado arriba" data-lado="arriba" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path></path></svg>
+    <div class="papel-negro"></div>
+    <div class="cinta-nombre gorda" aria-hidden="true"><div id="cinta"></div></div>
+    <div class="retrato">
+      <img class="borde" src="/portafolio/yo-borde.webp" alt="">
+      <img src="/portafolio/yo.webp" alt="Retrato recortado de Carlos con gorra, gafas y traje">
+    </div>
+    <svg class="rasgado abajo" data-lado="abajo" viewBox="0 0 1200 52" preserveAspectRatio="none" aria-hidden="true"><path></path></svg>
+  </section>
+
+  <!-- TRABAJO -->
+  <section class="ancho trabajo" id="trabajo">
+    <h2 class="gorda aparece">El trabajo</h2>
+    <p class="sub nota aparece">pasa el mouse, toca o arrastra las fotos</p>
+    <div class="fotos">
+      <a class="pola" style="--r:-7deg;--y:14px" href="https://www.instagram.com/synk_creative/" target="_blank" rel="noopener"><img src="/portafolio/trabajo-1.webp" alt="Proyecto de identidad deportiva" loading="lazy"><span>Sport identity</span></a>
+      <a class="pola" style="--r:4deg;--y:-8px" href="https://www.instagram.com/synk_creative/" target="_blank" rel="noopener"><img src="/portafolio/trabajo-2.webp" alt="Proyecto de fotografía editorial" loading="lazy"><span>Fotografía editorial</span></a>
+      <a class="pola" style="--r:-3deg;--y:20px" href="https://www.instagram.com/synk_creative/" target="_blank" rel="noopener"><img src="/portafolio/street-pizza.webp" alt="Identidad de marca para Street Pizza: logo, colores, tipografía y empaques" loading="lazy"><span>Identidad de marca</span></a>
+      <a class="pola" style="--r:6deg;--y:-2px" href="https://www.instagram.com/synk_creative/" target="_blank" rel="noopener"><img src="/portafolio/trabajo-4.webp" alt="Proyecto de campaña visual" loading="lazy"><span>Campaña visual</span></a>
+      <a class="pola" style="--r:-5deg;--y:12px" href="https://www.instagram.com/synk_creative/" target="_blank" rel="noopener"><img src="/portafolio/trabajo-5.webp" alt="Proyecto de fotografía gastronómica" loading="lazy"><span>Gastronomía</span></a>
+    </div>
+  </section>
+
+  <!-- CASOS DE ÉXITO -->
+  <section class="exitos" id="exitos">
+    <div class="ancho">
+      <div class="cabeza-sec aparece">
+        <h2 class="gorda">Casos de éxito</h2>
+        <p class="sub">contenido que hicimos y se fue viral</p>
+        <div class="total"><strong class="gorda" id="total">+2,2 millones</strong><span class="mini">vistas en estas 12 publicaciones</span></div>
+      </div>
+
+      <article class="caso aparece">
+        <div>
+          <h3 class="gorda">Black &amp; White Tattoo</h3>
+          <p>Videos y diseños para un estudio de tatuajes.</p>
+          <span class="suma gorda">+1,5 <small>millones</small></span>
+        </div>
+        <ul class="virales">
+          <li style="--r:-2deg"><img src="/portafolio/viral-9.webp?v=2" alt="Diseños de tatuaje japonés, parte 2: 1,2 millones de vistas" loading="lazy" width="300" height="400"><b class="gorda">1,2 M</b><small>vistas</small></li>
+          <li style="--r:1.5deg"><img src="/portafolio/viral-1.webp?v=2" alt="Video: cuando tatúas a tu cliente más frecuente, 187,9 mil vistas" loading="lazy" width="300" height="400"><b class="gorda">187,9 mil</b><small>vistas</small></li>
+          <li style="--r:-1deg"><img src="/portafolio/viral-10.webp?v=2" alt="Diseños de tatuaje japonés, parte 1: 54,2 mil vistas" loading="lazy" width="300" height="400"><b class="gorda">54,2 mil</b><small>vistas</small></li>
+          <li style="--r:2deg"><img src="/portafolio/viral-2.webp?v=2" alt="Video de una sesión de tatuaje, 26,6 mil vistas" loading="lazy" width="300" height="400"><b class="gorda">26,6 mil</b><small>vistas</small></li>
+          <li style="--r:1.5deg"><img src="/portafolio/viral-3.webp?v=2" alt="Video: cliente que quiere algo sencillo, 9.612 vistas" loading="lazy" width="300" height="400"><b class="gorda">9.612</b><small>vistas</small></li>
+          <li style="--r:-2deg"><img src="/portafolio/viral-11.webp?v=2" alt="Diseños de tatuaje cyber tribal, parte 3: 52,8 mil vistas" loading="lazy" width="300" height="400"><b class="gorda">52,8 mil</b><small>vistas</small></li>
+          <li style="--r:2deg"><img src="/portafolio/viral-4.webp?v=2" alt="Video del tatuador trabajando en un brazo, 9.470 vistas" loading="lazy" width="300" height="400"><b class="gorda">9.470</b><small>vistas</small></li>
+          <li style="--r:-1.5deg"><img src="/portafolio/viral-12.webp?v=2" alt="Diseños de tatuaje japonés, parte 3: 18,3 mil vistas" loading="lazy" width="300" height="400"><b class="gorda">18,3 mil</b><small>vistas</small></li>
+        </ul>
+      </article>
+
+      <article class="caso aparece">
+        <div>
+          <h3 class="gorda">Apple Industria</h3>
+          <p>Videos para vender y explicar iPhones.</p>
+          <span class="suma gorda">+690 mil</span>
+        </div>
+        <ul class="virales">
+          <li style="--r:2deg"><img src="/portafolio/viral-5.webp?v=2" alt="Video: 4 nuevos colores del iPhone 18 Pro" loading="lazy" width="300" height="400"><b class="gorda">322,9 mil</b><small>vistas</small></li>
+          <li style="--r:-1.5deg"><img src="/portafolio/viral-6.webp?v=2" alt="Video sobre el iPhone" loading="lazy" width="300" height="400"><b class="gorda">191,5 mil</b><small>vistas</small></li>
+          <li style="--r:1deg"><img src="/portafolio/viral-7.webp?v=2" alt="Video: iPhones que no valen la pena en 2026" loading="lazy" width="300" height="400"><b class="gorda">159 mil</b><small>vistas</small></li>
+          <li style="--r:-2deg"><img src="/portafolio/viral-8.webp?v=2" alt="Video: iPhone 17 Pro Max nuevo" loading="lazy" width="300" height="400"><b class="gorda">26,3 mil</b><small>vistas</small></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="ancho proceso">
+    <h2 class="gorda aparece">Así trabajo</h2>
+    <ol class="pasos">
+      <li class="aparece"><b class="mini">Descubrimiento</b>Entiendo tu negocio, tu público, tu competencia y tus objetivos.</li>
+      <li class="aparece"><b class="mini">Estrategia</b>Definimos el posicionamiento y la dirección creativa que guía todo.</li>
+      <li class="aparece"><b class="mini">Creación</b>Diseño, itero y refino hasta que la solución supere lo que esperabas.</li>
+      <li class="aparece"><b class="mini">Entrega</b>Lanzamos y sigo acompañando la evolución de tu marca.</li>
+    </ol>
+  </section>
+
+  <!-- DETRÁS DE CÁMARAS -->
+  <section class="camaras" id="camaras">
+    <div class="aparece">
+      <span class="rec mini">Rec</span>
+      <h2 class="gorda">Detrás de cámaras</h2>
+      <p class="sub nota">así se ve un día de grabación</p>
+    </div>
+    <div class="tira">
+      <div class="ancho tomas">
+        <button class="toma" type="button" aria-label="Reproducir o pausar: día de grabación con Black &amp; White Tattoo">
+          <video src="/portafolio/grabacion-1.mp4" poster="/portafolio/grabacion-1.webp" muted loop playsinline preload="none"></video>
+          <span class="num mini">Toma 01</span><span class="play"></span>
+        </button>
+        <button class="toma" type="button" aria-label="Reproducir o pausar: día de grabación con Delta Training Camp">
+          <video src="/portafolio/grabacion-2.mp4" poster="/portafolio/grabacion-2.webp" muted loop playsinline preload="none"></video>
+          <span class="num mini">Toma 02</span><span class="play"></span>
+        </button>
+        <button class="toma" type="button" aria-label="Reproducir o pausar: día de grabación con Paula Casanova">
+          <video src="/portafolio/grabacion-3.mp4" poster="/portafolio/grabacion-3.webp" muted loop playsinline preload="none"></video>
+          <span class="num mini">Toma 03</span><span class="play"></span>
+        </button>
+        <button class="toma" type="button" aria-label="Reproducir o pausar: día de grabación con una sesión con varias personas">
+          <video src="/portafolio/grabacion-4.mp4" poster="/portafolio/grabacion-4.webp" muted loop playsinline preload="none"></video>
+          <span class="num mini">Toma 04</span><span class="play"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EJEMPLOS DE VIDEOS -->
+  <section class="muestras" id="videos">
+    <div class="ancho">
+      <div class="aparece">
+        <h2 class="gorda">Videos que hacemos</h2>
+        <p class="sub nota">dale play, tienen sonido</p>
+      </div>
+
+      <h3 class="gorda">Apple Industria</h3>
+      <div class="carrete aparece">
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-1.mp4" poster="/portafolio/ejemplo-1.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: Nuevos colores del iPhone 18 Pro"><span class="play"></span></button>
+          </div>
+          <figcaption>Nuevos colores del iPhone 18 Pro<small>0:34</small></figcaption>
+        </figure>
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-2.mp4" poster="/portafolio/ejemplo-2.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: Novedades de Apple"><span class="play"></span></button>
+          </div>
+          <figcaption>Novedades de Apple<small>0:44</small></figcaption>
+        </figure>
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-3.mp4" poster="/portafolio/ejemplo-3.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: iPhones que no valen la pena"><span class="play"></span></button>
+          </div>
+          <figcaption>iPhones que no valen la pena<small>0:35</small></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="gorda">Black &amp; White Tattoo</h3>
+      <div class="carrete aparece">
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-4.mp4" poster="/portafolio/ejemplo-4.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: ¿Te vas a tatuar la manga?"><span class="play"></span></button>
+          </div>
+          <figcaption>¿Te vas a tatuar la manga?<small>0:58</small></figcaption>
+        </figure>
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-5.mp4" poster="/portafolio/ejemplo-5.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: Sesión de tatuaje"><span class="play"></span></button>
+          </div>
+          <figcaption>Sesión de tatuaje<small>0:05</small></figcaption>
+        </figure>
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-6.mp4" poster="/portafolio/ejemplo-6.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: Un día en el estudio"><span class="play"></span></button>
+          </div>
+          <figcaption>Un día en el estudio<small>1:00</small></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="gorda marca">SYNK Creative · mi marca</h3>
+      <div class="carrete aparece">
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-7.mp4" poster="/portafolio/ejemplo-7.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: ¿Venderías un ladrillo?"><span class="play"></span></button>
+          </div>
+          <figcaption>¿Venderías un ladrillo?<small>1:01</small></figcaption>
+        </figure>
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-8.mp4" poster="/portafolio/ejemplo-8.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: Edita con Claude"><span class="play"></span></button>
+          </div>
+          <figcaption>Edita con Claude<small>1:33</small></figcaption>
+        </figure>
+        <figure class="celu">
+          <div class="pantalla">
+            <video src="/portafolio/ejemplo-9.mp4" poster="/portafolio/ejemplo-9.webp" playsinline preload="none" width="540" height="960"></video>
+            <button type="button" aria-label="Reproducir con sonido: Instagram: mito o verdad"><span class="play"></span></button>
+          </div>
+          <figcaption>Instagram: mito o verdad<small>0:41</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="branding" id="branding">
+    <div class="ancho">
+      <div class="aparece">
+        <h2 class="gorda">Branding</h2>
+        <p class="sub nota">marcas con identidad propia · toca para ampliar</p>
+      </div>
+
+      <article class="mundo skookie aparece">
+        <header>
+          <img class="logo" src="/portafolio/marcas/skookie-logo.webp" alt="Skookie" width="690" height="290" loading="lazy">
+          <div>
+            <h3 class="gorda">Galletas y malteadas</h3>
+            <p>Una identidad completa: logo, mascotas, empaques y aplicaciones en el local.</p>
+            <ul class="colores" aria-label="Colores de la marca"><li style="--c:#7EC2E9"><span>#7EC2E9</span></li><li style="--c:#482E29"><span>#482E29</span></li><li style="--c:#FFE6A3"><span>#FFE6A3</span></li><li style="--c:#FEF0D3"><span>#FEF0D3</span></li></ul>
+          </div>
+        </header>
+        <ul class="muro">
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-8-g.webp"><img src="/portafolio/marcas/sk-8.webp" alt="Malteada, bolsa y galletas Skookie" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-2-g.webp"><img src="/portafolio/marcas/sk-2.webp" alt="Logo de Skookie" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-3-g.webp"><img src="/portafolio/marcas/sk-3.webp" alt="Mascota galleta aviadora de Skookie" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-4-g.webp"><img src="/portafolio/marcas/sk-4.webp" alt="Mascota malteada de Skookie" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-5-g.webp"><img src="/portafolio/marcas/sk-5.webp" alt="La galleta de Skookie volando en avioneta" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-6-g.webp"><img src="/portafolio/marcas/sk-6.webp" alt="Bolsas para galletas Skookie" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-7-g.webp"><img src="/portafolio/marcas/sk-7.webp" alt="Vaso de malteada Skookie" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-9-g.webp"><img src="/portafolio/marcas/sk-9.webp" alt="Mural de Skookie en el local" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sk-10-g.webp"><img src="/portafolio/marcas/sk-10.webp" alt="Cajas de galletas Skookie" loading="lazy" width="570" height="760"></button></li>
+        </ul>
+      </article>
+
+      <article class="mundo hype aparece">
+        <header>
+          <img class="logo" src="/portafolio/marcas/hype-logo.webp" alt="Hype Caps" width="531" height="438" loading="lazy">
+          <div>
+            <h3 class="gorda">Gorras con actitud</h3>
+            <p>Logo, personajes ilustrados, empaque y la campaña Corduroy Edition.</p>
+            <ul class="colores" aria-label="Colores de la marca"><li style="--c:#D1A62C"><span>#D1A62C</span></li><li style="--c:#141414"><span>#141414</span></li><li style="--c:#BFC0C4"><span>#BFC0C4</span></li><li style="--c:#F4F2F0"><span>#F4F2F0</span></li></ul>
+          </div>
+        </header>
+        <ul class="muro">
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-1-g.webp"><img src="/portafolio/marcas/hy-1.webp" alt="Foto de campaña Hype Caps en la calle" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-2-g.webp"><img src="/portafolio/marcas/hy-2.webp" alt="Hype Caps Corduroy Edition sobre cubos" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-3-g.webp"><img src="/portafolio/marcas/hy-3.webp" alt="Hype Caps Corduroy Edition con personaje" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-4-g.webp"><img src="/portafolio/marcas/hy-4.webp" alt="Caja de gorra Hype Caps" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-5-g.webp"><img src="/portafolio/marcas/hy-5.webp" alt="Cajas de Hype Caps apiladas" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-6-g.webp"><img src="/portafolio/marcas/hy-6.webp" alt="Gorra Hype en la mano" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-7-g.webp"><img src="/portafolio/marcas/hy-7.webp" alt="Personaje ilustrado de Hype Caps" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-8-g.webp"><img src="/portafolio/marcas/hy-8.webp" alt="Rostro ilustrado de Hype Caps" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/hy-9-g.webp"><img src="/portafolio/marcas/hy-9.webp" alt="Personaje de Hype Caps en moto" loading="lazy" width="570" height="760"></button></li>
+        </ul>
+      </article>
+
+      <article class="mundo pizza aparece">
+        <header>
+          <img class="logo" src="/portafolio/marcas/pizza-logo.webp" alt="Street Pizza, New York Style" width="690" height="481" loading="lazy">
+          <div>
+            <h3 class="gorda">Pizza estilo New York</h3>
+            <p>Logo, mascota skater, menú, cajas y piezas de marca con aire callejero.</p>
+            <ul class="colores" aria-label="Colores de la marca"><li style="--c:#1F7A3A"><span>#1F7A3A</span></li><li style="--c:#123B21"><span>#123B21</span></li><li style="--c:#FBF1DE"><span>#FBF1DE</span></li><li style="--c:#FFFFFF"><span>#FFFFFF</span></li></ul>
+          </div>
+        </header>
+        <ul class="muro">
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-1-g.webp"><img src="/portafolio/marcas/sp-1.webp" alt="Logo de Street Pizza" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-2-g.webp"><img src="/portafolio/marcas/sp-2.webp" alt="Mascota skater de Street Pizza" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-3-g.webp"><img src="/portafolio/marcas/sp-3.webp" alt="Manual de marca de Street Pizza: logo, colores, tipografía y piezas" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-4-g.webp"><img src="/portafolio/marcas/sp-4.webp" alt="Stickers y logotipos de Street Pizza" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-5-g.webp"><img src="/portafolio/marcas/sp-5.webp" alt="Letrero circular de Street Pizza en la fachada" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-6-g.webp"><img src="/portafolio/marcas/sp-6.webp" alt="Menú de Street Pizza" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-7-g.webp"><img src="/portafolio/marcas/sp-7.webp" alt="Menú de Street Pizza enmarcado en la cocina" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-8-g.webp"><img src="/portafolio/marcas/sp-8.webp" alt="Cajas de Street Pizza con pizza" loading="lazy" width="570" height="760"></button></li>
+        <li><button type="button" class="pieza" data-g="/portafolio/marcas/sp-9-g.webp"><img src="/portafolio/marcas/sp-9.webp" alt="Torre de cajas de Street Pizza" loading="lazy" width="570" height="760"></button></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="cierre">
+  <div class="ancho">
+    <h2 class="gorda">¿Hacemos algo<em>que se vea diferente?</em></h2>
+    <div class="botones">
+      <a class="btn sol" href="/#contacto">Hablemos</a>
+      <a class="btn" href="https://www.instagram.com/synk_creative/" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+    <small>© 2026 SYNK CREATIVE · Cúcuta, Colombia</small>
+  </div>
+</footer>
+
+<dialog class="visor" id="visor" aria-label="Imagen ampliada">
+  <img id="visor-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+  <button type="button" class="ant" aria-label="Anterior">‹</button>
+  <button type="button" class="sig" aria-label="Siguiente">›</button>
+</dialog>
+
+<script>
+(function () {
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* la flecha apunta a la "O" con la cara */
+  function apuntar() {
+    var r = $('o').getBoundingClientRect(), f = $('flecha'), rf = f.getBoundingClientRect();
+    f.style.setProperty('--dx', (r.left + r.width / 2 - (rf.left + rf.width / 2) + 8) + 'px');
+  }
+  window.addEventListener('resize', apuntar);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(apuntar);
+
+  /* bordes de papel rasgado (siempre iguales) */
+  var semilla = 11;
+  function azar() { semilla = (semilla * 9301 + 49297) % 233280; return semilla / 233280; }
+  Array.prototype.forEach.call(document.querySelectorAll('.rasgado'), function (s) {
+    var arriba = s.dataset.lado === 'arriba', alto = arriba ? 40 : 52, d = 'M0 ' + alto, x = 0, base = alto * .5;
+    while (x < 1200) {
+      base = Math.max(alto * .18, Math.min(alto * .72, base + (azar() - .5) * alto * .38));
+      d += ' L' + x.toFixed(0) + ' ' + (base + (azar() - .5) * alto * .2).toFixed(1);
+      x += 5 + azar() * 15;
+    }
+    s.firstElementChild.setAttribute('d', d + ' L1200 ' + base.toFixed(1) + ' L1200 ' + alto + ' Z');
+  });
+
+  /* cinta con el nombre que corre al hacer scroll */
+  var pieza = '<span>Carlos</span><svg class="estrella"><use href="#e1"/></svg><span>SYNK Creative</span><svg class="estrella"><use href="#e2"/></svg>';
+  $('cinta').innerHTML = pieza + pieza + pieza + pieza;
+  function correr() {
+    var r = $('banda').getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    $('cinta').style.transform = 'translateX(' + (-(innerHeight - r.top) * .55) + 'px)';
+  }
+  if (!quieto) { window.addEventListener('scroll', correr, { passive: true }); }
+  correr();
+
+  /* aparición */
+  if (!quieto && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ya'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    Array.prototype.forEach.call(document.querySelectorAll('.aparece'), function (el) { io.observe(el); });
+  }
+
+  /* el total de vistas cuenta al aparecer */
+  if (!quieto && 'IntersectionObserver' in window) {
+    var cuenta = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      cuenta.disconnect();
+      var t0 = null;
+      requestAnimationFrame(function paso(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / 1300);
+        $('total').textContent = '+' + (2.2 * (1 - Math.pow(1 - k, 3))).toFixed(1).replace('.', ',') + ' millones';
+        if (k < 1) requestAnimationFrame(paso);
+      });
+    }, { threshold: .6 });
+    cuenta.observe($('total'));
+  }
+
+  /* videos: arrancan solos al verse; un toque los pausa */
+  var tomas = document.querySelectorAll('.toma');
+  function reproducir(v) { var p = v.play(); if (p) p.catch(function () {}); }
+  var ojo = (!quieto && 'IntersectionObserver' in window) && new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target.querySelector('video');
+      if (!e.isIntersecting) v.pause(); else if (!e.target.dataset.pausado) reproducir(v);
+    });
+  }, { threshold: .35 });
+  Array.prototype.forEach.call(tomas, function (t) {
+    var v = t.querySelector('video');
+    v.muted = true;
+    v.addEventListener('playing', function () { t.classList.add('on'); });
+    v.addEventListener('pause', function () { t.classList.remove('on'); });
+    t.addEventListener('click', function () {
+      if (v.paused) { delete t.dataset.pausado; reproducir(v); } else { t.dataset.pausado = '1'; v.pause(); }
+    });
+    if (ojo) ojo.observe(t);
+  });
+
+  /* ejemplos: suenan de a uno y se pausan al salir de la pantalla */
+  var muestras = document.querySelectorAll('.celu video');
+  var fuera = ('IntersectionObserver' in window) && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting && !document.fullscreenElement) e.target.pause(); });
+  }, { threshold: .25 });
+  Array.prototype.forEach.call(muestras, function (v) {
+    var boton = v.parentNode.querySelector('button');
+    boton.addEventListener('click', function () { v.controls = true; var p = v.play(); if (p) p.catch(function () {}); });
+    v.addEventListener('play', function () {
+      boton.hidden = true;
+      Array.prototype.forEach.call(muestras, function (otro) { if (otro !== v) otro.pause(); });
+    });
+    v.addEventListener('ended', function () { boton.hidden = false; v.controls = false; v.load(); });
+    if (fuera) fuera.observe(v);
+  });
+
+  /* branding: ver cada pieza en grande y pasar entre las de la misma marca */
+  var visor = $('visor'), foto = $('visor-img'), grupo = [], n = 0, inicioX = null;
+  function ver(i) {
+    n = (i + grupo.length) % grupo.length;
+    foto.src = grupo[n].dataset.g;
+    foto.alt = grupo[n].querySelector('img').alt;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pieza'), function (b) {
+    b.addEventListener('click', function () {
+      grupo = Array.prototype.slice.call(b.closest('.muro').querySelectorAll('.pieza'));
+      ver(grupo.indexOf(b));
+      if (visor.showModal) visor.showModal(); else window.open(b.dataset.g, '_blank');
+    });
+  });
+  visor.querySelector('.cerrar').addEventListener('click', function () { visor.close(); });
+  visor.querySelector('.ant').addEventListener('click', function () { ver(n - 1); });
+  visor.querySelector('.sig').addEventListener('click', function () { ver(n + 1); });
+  visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') ver(n - 1);
+    if (e.key === 'ArrowRight') ver(n + 1);
+  });
+  foto.addEventListener('pointerdown', function (e) { inicioX = e.clientX; });
+  foto.addEventListener('pointerup', function (e) {
+    if (inicioX !== null && Math.abs(e.clientX - inicioX) > 40) ver(n + (e.clientX < inicioX ? 1 : -1));
+    inicioX = null;
+  });
+
+  /* arrastrar la foto enmarcada y las polaroid (con mouse) */
+  function arrastrable(el) {
+    var x = 0, y = 0, ix = 0, iy = 0, activo = false, movido = false;
+    el.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' && el.id !== 'marco') return;
+      activo = true; movido = false; ix = e.clientX - x; iy = e.clientY - y; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; el.style.zIndex = 6;
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!activo) return;
+      var nx = e.clientX - ix, ny = e.clientY - iy;
+      if (Math.abs(nx - x) + Math.abs(ny - y) > 3) movido = true;
+      x = nx; y = ny; el.style.translate = x + 'px ' + y + 'px';
+    });
+    function soltar() { activo = false; el.style.transition = ''; }
+    el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar);
+    el.addEventListener('click', function (e) { if (movido) { e.preventDefault(); movido = false; } });
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
+  arrastrable($('marco'));
+  Array.prototype.forEach.call(document.querySelectorAll('.pola'), arrastrable);
+})();
+</script>
+</body>
+</html>

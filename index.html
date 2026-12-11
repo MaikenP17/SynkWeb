@@ -672,6 +672,11 @@
       pointer-events: none; z-index: 2;
     }
 
+    /* El menú tiene 7 enlaces: en pantallas medianas pasa al botón de menú */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1440px) { .nav-links { gap: 1.15rem; } }
+    @media (max-width: 1220px) { .nav-links, .nav-cta { display: none; } .nav-hamburger { display: flex; } }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       nav { padding: 1.25rem 1.5rem; }
@@ -704,6 +709,7 @@
   <a href="#servicios" onclick="closeMobileMenu()">Servicios</a>
   <a href="/rivo/" onclick="closeMobileMenu()">Rivo <span class="nav-badge">Nuevo</span></a>
   <a href="#proyectos" onclick="closeMobileMenu()">Proyectos</a>
+  <a href="/portafolio/" onclick="closeMobileMenu()">Portafolio</a>
   <a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a>
   <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
 </div>
@@ -715,6 +721,7 @@
     <li><a href="#servicios">Servicios</a></li>
     <li><a href="/rivo/">Rivo <span class="nav-badge">Nuevo</span></a></li>
     <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="/portafolio/">Portafolio</a></li>
     <li><a href="#nosotros">Nosotros</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
@@ -940,6 +947,7 @@
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="/rivo/">Rivo</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="/portafolio/">Portafolio</a></li>
           <li><a href="#nosotros">Nosotros</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
