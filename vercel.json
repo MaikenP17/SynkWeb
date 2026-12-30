@@ -1,5 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/synk-house/:path+", "destination": "/synk-house/index.html" }
+  "redirects": [
+    { "source": "/synk-house/:path+", "destination": "/synk-house/", "permanent": false }
   ]
 }
